@@ -7,7 +7,8 @@ Display your tiers from https://wintiers.com/ inside Minecraft with this mod.
 - Shows each player's WinTiers tier in front of their name, on nametags and in the tab list
 - Pick a gamemode or show everyone's best tier, with an optional fallback to the best tier
 - Gamemode icons drawn from the game's own textures, so they follow your resource pack
-- Search any player and see their points, title, leaderboard position and every tier
+- Search any player and see their skin, points, title, leaderboard position and every tier
+- Menus in the WinTiers style, or plain Minecraft menus if you prefer
 - A WinTiers button in the Options menu, plus optional key bindings to open the menu and cycle gamemodes
 - Works with [Mod Menu](https://modrinth.com/mod/modmenu) when it is installed
 
@@ -37,12 +38,13 @@ Open the settings from **Options → WinTiers button** (the crown next to *Credi
 | Gamemode Icons       | On        | Show the gamemode icon in front of the tier                            |
 | Tab List             | On        | Also show tiers in the player list                                     |
 | Menu Button          | On        | Show the WinTiers button in the Options menu                           |
+| GUI Style            | WinTiers  | The look of the Tier Tagger menus: WinTiers or Vanilla                 |
 
 Settings are saved to `config/wintiers-tiertagger.json`.
 
 ## Privacy
 
-To look up tiers, the mod sends `wintiers.com` the Minecraft UUIDs of the players on your server's player list and nametags, and any name you search for. Lookups are batched and cached for ten minutes, and the cache is cleared when you leave a server. Nothing else about you or your game is sent.
+To look up tiers, the mod sends `wintiers.com` the Minecraft UUIDs of the players on your server's player list and nametags, and any name you search for. Lookups are batched and cached for ten minutes, and the cache is cleared when you leave a server. Nothing else about you or your game is sent. When you open a player's profile, the game loads their skin from Mojang, the same way it does for players you meet in game.
 
 ## Building
 

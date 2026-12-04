@@ -4,6 +4,7 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonParseException;
 import com.wintiers.tiertagger.WinTiersTagger;
+import com.wintiers.tiertagger.gui.theme.GuiStyle;
 
 import java.io.IOException;
 import java.io.Reader;
@@ -24,6 +25,7 @@ public final class TaggerConfig {
     private boolean showIcons = true;
     private boolean showInTabList = true;
     private boolean showMenuButton = true;
+    private GuiStyle guiStyle = GuiStyle.WINTIERS;
 
     public static TaggerConfig load(Path path) {
         TaggerConfig config = null;
@@ -39,6 +41,9 @@ public final class TaggerConfig {
         }
         if (config.gameMode == null || config.gameMode.isBlank()) {
             config.gameMode = BEST_TIER;
+        }
+        if (config.guiStyle == null) {
+            config.guiStyle = GuiStyle.WINTIERS;
         }
         config.path = path;
         config.save();
@@ -102,5 +107,13 @@ public final class TaggerConfig {
 
     public void setShowMenuButton(boolean showMenuButton) {
         this.showMenuButton = showMenuButton;
+    }
+
+    public GuiStyle guiStyle() {
+        return guiStyle;
+    }
+
+    public void setGuiStyle(GuiStyle guiStyle) {
+        this.guiStyle = guiStyle;
     }
 }
