@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "com.wintiers.tiertagger.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "PlayerMixin",
+    "PlayerTabOverlayMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

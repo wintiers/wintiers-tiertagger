@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "wintiers-tiertagger",
+  "version": "${version}",
+  "name": "WinTiers Tier Tagger",
+  "description": "Display your tiers from https://wintiers.com/ inside Minecraft.",
+  "authors": ["WinTiers"],
+  "contact": {
+    "homepage": "https://wintiers.com/",
+    "sources": "https://github.com/wintiers/wintiers-tiertagger",
+    "issues": "https://github.com/wintiers/wintiers-tiertagger/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/wintiers-tiertagger/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.wintiers.tiertagger.WinTiersTagger"],
+    "modmenu": ["com.wintiers.tiertagger.modmenu.ModMenuIntegration"]
+  },
+  "mixins": ["wintiers-tiertagger.mixins.json"],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_range}",
+    "java": ">=25"
+  }
+}
