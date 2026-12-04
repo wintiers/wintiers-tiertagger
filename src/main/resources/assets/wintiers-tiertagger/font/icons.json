@@ -1,16 +1,16 @@
 {
   "providers": [
-    { "type": "bitmap", "file": "minecraft:item/end_crystal.png", "height": 9, "ascent": 8, "chars": ["\uE000"] },
+    { "type": "bitmap", "file": "minecraft:item/end_crystal.png", "height": 8, "ascent": 7, "chars": ["\uE000"] },
     { "type": "bitmap", "file": "minecraft:gui/sprites/hud/heart/hardcore_full.png", "height": 10, "ascent": 8, "chars": ["\uE001"] },
-    { "type": "bitmap", "file": "minecraft:item/potion_overlay.png", "height": 10, "ascent": 9, "chars": ["\uE002"] },
-    { "type": "bitmap", "file": "minecraft:item/splash_potion.png", "height": 10, "ascent": 9, "chars": ["\uE003"] },
-    { "type": "bitmap", "file": "minecraft:item/netherite_helmet.png", "height": 13, "ascent": 10, "chars": ["\uE004"] },
-    { "type": "bitmap", "file": "minecraft:item/diamond_helmet.png", "height": 13, "ascent": 10, "chars": ["\uE005"] },
-    { "type": "bitmap", "file": "minecraft:item/diamond_sword.png", "height": 8, "ascent": 8, "chars": ["\uE006"] },
-    { "type": "bitmap", "file": "minecraft:item/diamond_axe.png", "height": 9, "ascent": 8, "chars": ["\uE007"] },
-    { "type": "bitmap", "file": "minecraft:item/mace.png", "height": 8, "ascent": 8, "chars": ["\uE008"] },
-    { "type": "bitmap", "file": "minecraft:item/netherite_spear.png", "height": 8, "ascent": 8, "chars": ["\uE009"] },
-    { "type": "bitmap", "file": "minecraft:item/tnt_minecart.png", "height": 9, "ascent": 8, "chars": ["\uE00A"] },
-    { "type": "space", "advances": { "\uE0E0": -0.7812, "\uE0E1": 0.7812, "\uE0E2": -1, "\uE0E4": -1.3125, "\uE0E5": -9, "\uE0E6": 1.3125, "\uE0E7": -2.5, "\uE0E8": -0.5, "\uE0E9": 0.5 } }
+    { "type": "bitmap", "file": "minecraft:item/potion_overlay.png", "height": 9, "ascent": 8, "chars": ["\uE002"] },
+    { "type": "bitmap", "file": "minecraft:item/splash_potion.png", "height": 9, "ascent": 8, "chars": ["\uE003"] },
+    { "type": "bitmap", "file": "minecraft:item/netherite_helmet.png", "height": 12, "ascent": 9, "chars": ["\uE004"] },
+    { "type": "bitmap", "file": "minecraft:item/diamond_helmet.png", "height": 12, "ascent": 9, "chars": ["\uE005"] },
+    { "type": "bitmap", "file": "minecraft:item/diamond_sword.png", "height": 8, "ascent": 7, "chars": ["\uE006"] },
+    { "type": "bitmap", "file": "minecraft:item/diamond_axe.png", "height": 8, "ascent": 7, "chars": ["\uE007"] },
+    { "type": "bitmap", "file": "minecraft:item/mace.png", "height": 8, "ascent": 7, "chars": ["\uE008"] },
+    { "type": "bitmap", "file": "minecraft:item/netherite_spear.png", "height": 8, "ascent": 7, "chars": ["\uE009"] },
+    { "type": "bitmap", "file": "minecraft:item/tnt_minecart.png", "height": 8, "ascent": 7, "chars": ["\uE00A"] },
+    { "type": "space", "advances": { "\uE0E0": -0.25, "\uE0E1": 0.25, "\uE0E2": -1, "\uE0E4": -0.7812, "\uE0E5": -8, "\uE0E6": 1.7812, "\uE0E7": -2, "\uE0E8": 1 } }
   ]
 }

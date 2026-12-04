@@ -21,13 +21,13 @@ public final class TierFormatter {
     private static final Map<String, String> ICONS = Map.of(
             "vanilla", "\uE0E0\uE000\uE0E1",
             "uhc", "\uE0E2\uE001",
-            "nethop", "\uE0E7\uE004\uE0E8",
-            "smp", "\uE0E7\uE005\uE0E8",
+            "nethop", "\uE0E7\uE004",
+            "smp", "\uE0E7\uE005",
             "sword", "\uE006",
-            "axe", "\uE0E8\uE007\uE0E9",
+            "axe", "\uE007\uE0E8",
             "mace", "\uE008",
             "spearmace", "\uE009",
-            "cart", "\uE0E8\uE00A\uE0E9");
+            "cart", "\uE00A");
 
     private TierFormatter() {
     }
