@@ -19,15 +19,15 @@ public final class TierFormatter {
     private static final Style ICON_STYLE = Style.EMPTY.withFont(ICON_FONT).withColor(0xFFFFFF).withShadowColor(0);
     private static final int POTION_COLOR = 0xF82423;
     private static final Map<String, String> ICONS = Map.of(
-            "vanilla", "\uE000",
-            "uhc", "\uE001",
-            "nethop", "\uE004",
-            "smp", "\uE005",
+            "vanilla", "\uE0E0\uE000\uE0E1",
+            "uhc", "\uE0E2\uE001",
+            "nethop", "\uE0E7\uE004\uE0E8",
+            "smp", "\uE0E7\uE005\uE0E8",
             "sword", "\uE006",
-            "axe", "\uE007",
+            "axe", "\uE0E8\uE007\uE0E9",
             "mace", "\uE008",
             "spearmace", "\uE009",
-            "cart", "\uE00A");
+            "cart", "\uE0E8\uE00A\uE0E9");
 
     private TierFormatter() {
     }
@@ -87,8 +87,8 @@ public final class TierFormatter {
     public static MutableComponent icon(String gameMode) {
         if ("pot".equals(gameMode)) {
             return Component.empty()
-                    .append(Component.literal("\uE002").withStyle(ICON_STYLE.withColor(POTION_COLOR)))
-                    .append(Component.literal("\uE0FF\uE003\uE0FE").withStyle(ICON_STYLE));
+                    .append(Component.literal("\uE0E4\uE002").withStyle(ICON_STYLE.withColor(POTION_COLOR)))
+                    .append(Component.literal("\uE0E5\uE003\uE0E6").withStyle(ICON_STYLE));
         }
         String glyph = ICONS.get(gameMode);
         return glyph == null ? Component.empty() : Component.literal(glyph).withStyle(ICON_STYLE);
