@@ -51,6 +51,7 @@ public final class PlayerProfileScreen extends Screen {
     private static final int TIER_ROW_HEIGHT = 16;
     private static final int STAT_GAP = 26;
     private static final int PANEL_PADDING = 8;
+    private static final int FOOTER_HEIGHT = 30;
 
     private final Screen parent;
     private final PlayerProfile profile;
@@ -103,13 +104,14 @@ public final class PlayerProfileScreen extends Screen {
 
         contentWidth = Math.min(width - 20, MAX_WIDTH);
         left = (width - contentWidth) / 2;
-        top = Math.max(6, (height - BODY_HEIGHT - 30) / 2);
+        top = Math.max(6, (height - BODY_HEIGHT - FOOTER_HEIGHT) / 2);
         rightX = left + MODEL_WIDTH + COLUMN_GAP;
         rightWidth = contentWidth - MODEL_WIDTH - COLUMN_GAP;
 
         int modelHeight = Math.round(BODY_HEIGHT / MODEL_FILL);
         PlayerSkinWidget model = new PlayerSkinWidget(MODEL_WIDTH, modelHeight, minecraft.getEntityModels(), () -> skin.get());
-        model.setPosition(left, top - (modelHeight - BODY_HEIGHT) / 2);
+        int modelCenter = Theme.winTiers() ? (BODY_HEIGHT + FOOTER_HEIGHT) / 2 : BODY_HEIGHT / 2;
+        model.setPosition(left, top + modelCenter - modelHeight / 2);
         model.setTooltip(Tooltip.create(Component.translatable("wintiers-tiertagger.profile.drag")));
         addRenderableWidget(model);
 
@@ -127,7 +129,7 @@ public final class PlayerProfileScreen extends Screen {
         boolean themed = Theme.winTiers();
         if (themed) {
             Theme.rounded(graphics, left - PANEL_PADDING, top - PANEL_PADDING, contentWidth + PANEL_PADDING * 2,
-                    BODY_HEIGHT + 30 + PANEL_PADDING * 2, Theme.PANEL);
+                    BODY_HEIGHT + FOOTER_HEIGHT + PANEL_PADDING * 2, Theme.PANEL);
         }
         int y = top;
 
@@ -197,8 +199,8 @@ public final class PlayerProfileScreen extends Screen {
         int color = tierColor(tier);
         boolean high = tier.name().startsWith("HT");
         Theme.rounded(graphics, pillX, y + 3, pillWidth, TIER_ROW_HEIGHT - 6, high ? 0xFF000000 | color : Theme.withAlpha(color, 0x33));
-        Component label = Component.literal(tier.name()).withStyle(style -> style.withBold(true));
-        graphics.text(font, label, pillX + (pillWidth - font.width(label)) / 2 + 1, y + 4, high ? Theme.BACKGROUND : 0xFF000000 | color, false);
+        Component label = Component.literal(tier.name());
+        graphics.text(font, label, pillX + (pillWidth - font.width(label) + 1) / 2, y + 4, high ? Theme.BACKGROUND : 0xFF000000 | color, false);
 
         Component points = Component.literal("+" + POINTS.get(tier));
         graphics.text(font, points, pillX - 5 - font.width(points), textY, muted(themed), !themed);
