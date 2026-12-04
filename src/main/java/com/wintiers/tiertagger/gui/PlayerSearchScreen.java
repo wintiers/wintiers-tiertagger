@@ -95,7 +95,7 @@ public final class PlayerSearchScreen extends Screen {
     @Override
     public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         if (Theme.winTiers()) {
-            Theme.background(graphics, width, height, Theme.GOLD);
+            Theme.background(graphics, width, height);
         } else {
             super.extractBackground(graphics, mouseX, mouseY, partialTick);
         }

@@ -66,10 +66,9 @@ public final class Theme {
         rounded(graphics, x, y, width, height - 2, face);
     }
 
-    public static void background(GuiGraphicsExtractor graphics, int width, int height, int glow) {
+    public static void background(GuiGraphicsExtractor graphics, int width, int height) {
         graphics.fill(0, 0, width, height, BACKGROUND);
         scenery(graphics, width, height);
-        graphics.fillGradient(0, 0, width, Math.min(height, 140), (0x22 << 24) | (glow & 0xFFFFFF), glow & 0xFFFFFF);
     }
 
     private static void scenery(GuiGraphicsExtractor graphics, int width, int height) {
