@@ -2,7 +2,7 @@ package com.wintiers.tiertagger.gui.widget;
 
 import com.wintiers.tiertagger.gui.theme.Theme;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import com.wintiers.tiertagger.compat.Gfx;
 import net.minecraft.network.chat.Component;
 
 import java.util.List;
@@ -58,7 +58,7 @@ public final class Dropdown<T> {
         return index >= 0 && index < options.size() ? index : -1;
     }
 
-    public void extract(GuiGraphicsExtractor graphics, Font font, int mouseX, int mouseY) {
+    public void extract(Gfx graphics, Font font, int mouseX, int mouseY) {
         graphics.nextStratum();
         Theme.rounded(graphics, x - 1, y - 1, width + 2, height + 2, Theme.BORDER);
         Theme.rounded(graphics, x, y, width, height, Theme.PANEL_3);

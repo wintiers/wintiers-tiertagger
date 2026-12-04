@@ -3,15 +3,15 @@ package com.wintiers.tiertagger.gui.widget;
 import com.wintiers.tiertagger.gui.theme.Theme;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.AbstractButton;
+import com.wintiers.tiertagger.compat.Gfx;
+import com.wintiers.tiertagger.compat.GfxButton;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.InputWithModifiers;
 import net.minecraft.network.chat.Component;
 
 import java.util.function.Consumer;
 
-public class ThemedButton extends AbstractButton {
+public class ThemedButton extends GfxButton {
     public enum Variant {
         GOLD,
         DARK
@@ -36,10 +36,9 @@ public class ThemedButton extends AbstractButton {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected void drawContents(Gfx graphics, int mouseX, int mouseY, float partialTick) {
         if (!Theme.winTiers()) {
-            extractDefaultSprite(graphics);
-            extractDefaultLabel(graphics.textRendererForWidget(this, GuiGraphicsExtractor.HoveredTextEffects.NONE));
+            drawVanilla(graphics);
             return;
         }
         boolean gold = variant == Variant.GOLD;

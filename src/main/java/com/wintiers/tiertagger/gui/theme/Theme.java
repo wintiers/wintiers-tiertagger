@@ -3,7 +3,7 @@ package com.wintiers.tiertagger.gui.theme;
 import com.wintiers.tiertagger.WinTiersTagger;
 import com.wintiers.tiertagger.config.TaggerConfig;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import com.wintiers.tiertagger.compat.Gfx;
 import net.minecraft.network.chat.Component;
 
 public final class Theme {
@@ -47,7 +47,7 @@ public final class Theme {
         return style() == GuiStyle.WINTIERS;
     }
 
-    public static void rounded(GuiGraphicsExtractor graphics, int x, int y, int width, int height, int color) {
+    public static void rounded(Gfx graphics, int x, int y, int width, int height, int color) {
         if (width < 3 || height < 3) {
             graphics.fill(x, y, x + width, y + height, color);
             return;
@@ -57,12 +57,12 @@ public final class Theme {
         graphics.fill(x + width - 1, y + 1, x + width, y + height - 1, color);
     }
 
-    public static void depth(GuiGraphicsExtractor graphics, int x, int y, int width, int height, int face, int edge) {
+    public static void depth(Gfx graphics, int x, int y, int width, int height, int face, int edge) {
         rounded(graphics, x, y, width, height, edge);
         rounded(graphics, x, y, width, height - 2, face);
     }
 
-    public static void fadingLine(GuiGraphicsExtractor graphics, int x, int y, int width) {
+    public static void fadingLine(Gfx graphics, int x, int y, int width) {
         int steps = 12;
         for (int i = 0; i < steps; i++) {
             int alpha = 0x30 * (steps - i) / steps;
@@ -72,7 +72,7 @@ public final class Theme {
         }
     }
 
-    private static void pixels(GuiGraphicsExtractor graphics, String[] art, int x, int y) {
+    private static void pixels(Gfx graphics, String[] art, int x, int y) {
         for (int row = 0; row < art.length; row++) {
             String line = art[row];
             for (int col = 0; col < line.length(); col++) {
@@ -96,7 +96,7 @@ public final class Theme {
                 .append(Component.literal("tiers").withStyle(style -> style.withBold(true).withItalic(true).withColor(GOLD)));
     }
 
-    public static void header(GuiGraphicsExtractor graphics, Font font, int x, int y, Component subtitle) {
+    public static void header(Gfx graphics, Font font, int x, int y, Component subtitle) {
         pixels(graphics, SMALL_CROWN, x, y);
         int textX = x + SMALL_CROWN[0].length() + 4;
         graphics.text(font, wordmark(), textX, y, TEXT, false);
@@ -105,13 +105,13 @@ public final class Theme {
         graphics.text(font, subtitle, separatorX + 6, y, MUTED, false);
     }
 
-    public static void chevron(GuiGraphicsExtractor graphics, int x, int y, int color) {
+    public static void chevron(Gfx graphics, int x, int y, int color) {
         graphics.fill(x, y, x + 5, y + 1, color);
         graphics.fill(x + 1, y + 1, x + 4, y + 2, color);
         graphics.fill(x + 2, y + 2, x + 3, y + 3, color);
     }
 
-    public static void check(GuiGraphicsExtractor graphics, int x, int y, int color) {
+    public static void check(Gfx graphics, int x, int y, int color) {
         graphics.fill(x, y + 3, x + 1, y + 4, color);
         graphics.fill(x + 1, y + 4, x + 2, y + 5, color);
         graphics.fill(x + 2, y + 5, x + 3, y + 6, color);
@@ -121,11 +121,11 @@ public final class Theme {
         graphics.fill(x + 6, y + 1, x + 7, y + 2, color);
     }
 
-    public static void scaledText(GuiGraphicsExtractor graphics, Font font, Component text, int x, int y, float scale, int color) {
+    public static void scaledText(Gfx graphics, Font font, Component text, int x, int y, float scale, int color) {
         scaledText(graphics, font, text, x, y, scale, color, false);
     }
 
-    public static void scaledText(GuiGraphicsExtractor graphics, Font font, Component text, int x, int y, float scale, int color, boolean shadow) {
+    public static void scaledText(Gfx graphics, Font font, Component text, int x, int y, float scale, int color, boolean shadow) {
         graphics.pose().pushMatrix();
         graphics.pose().translate(x, y);
         graphics.pose().scale(scale, scale);

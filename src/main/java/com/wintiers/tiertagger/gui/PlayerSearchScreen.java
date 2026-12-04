@@ -6,7 +6,8 @@ import com.wintiers.tiertagger.compat.ScreenAccess;
 import com.wintiers.tiertagger.gui.theme.Theme;
 import com.wintiers.tiertagger.gui.widget.ThemedButton;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import com.wintiers.tiertagger.compat.Gfx;
+import com.wintiers.tiertagger.compat.GfxScreen;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.layouts.HeaderAndFooterLayout;
@@ -16,7 +17,7 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 
-public final class PlayerSearchScreen extends Screen {
+public final class PlayerSearchScreen extends GfxScreen {
     private static final int PANEL_WIDTH = 240;
     private static final int PADDING = 10;
     private static final int HEADER_HEIGHT = 18;
@@ -93,7 +94,7 @@ public final class PlayerSearchScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected void draw(Gfx graphics, int mouseX, int mouseY, float partialTick) {
         if (layout == null) {
             int x = panelX + PADDING;
             int inner = PANEL_WIDTH - PADDING * 2;
@@ -107,7 +108,7 @@ public final class PlayerSearchScreen extends Screen {
             int statusY = y + 26 + 20 + 6;
             graphics.text(font, status, x + (inner - font.width(status)) / 2, statusY, Theme.SOFT, false);
         }
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        drawWidgets(graphics, mouseX, mouseY, partialTick);
     }
 
     @Override

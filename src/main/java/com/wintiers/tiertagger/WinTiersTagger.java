@@ -2,6 +2,7 @@ package com.wintiers.tiertagger;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.wintiers.tiertagger.api.WinTiersApi;
+import com.wintiers.tiertagger.compat.Platform;
 import com.wintiers.tiertagger.compat.ScreenAccess;
 import com.wintiers.tiertagger.config.TaggerConfig;
 import com.wintiers.tiertagger.gui.MenuButton;
@@ -11,7 +12,6 @@ import com.wintiers.tiertagger.tier.TierCache;
 import com.wintiers.tiertagger.tier.TierFormatter;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.KeyMapping;
@@ -37,9 +37,9 @@ public final class WinTiersTagger implements ClientModInitializer {
         GameModes.refresh(api);
 
         KeyMapping.Category category = KeyMapping.Category.register(id("main"));
-        KeyMapping openMenu = KeyMappingHelper.registerKeyMapping(
+        KeyMapping openMenu = Platform.registerKey(
                 new KeyMapping("key.wintiers-tiertagger.open", InputConstants.UNKNOWN.getValue(), category));
-        KeyMapping cycleGameMode = KeyMappingHelper.registerKeyMapping(
+        KeyMapping cycleGameMode = Platform.registerKey(
                 new KeyMapping("key.wintiers-tiertagger.cycle", InputConstants.UNKNOWN.getValue(), category));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
@@ -59,7 +59,7 @@ public final class WinTiersTagger implements ClientModInitializer {
         config.setGameMode(GameModes.next(config.gameMode()));
         config.save();
         if (client.player != null) {
-            client.player.sendOverlayMessage(Component.translatable("wintiers-tiertagger.overlay.gamemode", TierFormatter.gameModeName(config.gameMode())));
+            Platform.overlay(client.player, Component.translatable("wintiers-tiertagger.overlay.gamemode", TierFormatter.gameModeName(config.gameMode())));
         }
     }
 

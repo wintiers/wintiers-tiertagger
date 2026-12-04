@@ -10,7 +10,8 @@ import com.wintiers.tiertagger.gui.widget.SettingRow;
 import com.wintiers.tiertagger.gui.widget.ThemedButton;
 import com.wintiers.tiertagger.tier.GameModes;
 import com.wintiers.tiertagger.tier.TierFormatter;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import com.wintiers.tiertagger.compat.Gfx;
+import com.wintiers.tiertagger.compat.GfxScreen;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.CycleButton;
@@ -25,7 +26,7 @@ import net.minecraft.network.chat.Component;
 import java.util.List;
 import java.util.function.Consumer;
 
-public final class TaggerScreen extends Screen {
+public final class TaggerScreen extends GfxScreen {
     private static final int BUTTON_WIDTH = 150;
     private static final int PANEL_WIDTH = 300;
     private static final int PADDING = 10;
@@ -127,16 +128,16 @@ public final class TaggerScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected void draw(Gfx graphics, int mouseX, int mouseY, float partialTick) {
         if (layout == null) {
             Theme.rounded(graphics, panelX, panelY, PANEL_WIDTH, panelHeight, Theme.PANEL);
             Theme.header(graphics, font, panelX + PADDING, panelY + PADDING, Component.translatable("wintiers-tiertagger.settings"));
         }
         if (dropdown == null) {
-            super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+            drawWidgets(graphics, mouseX, mouseY, partialTick);
             return;
         }
-        super.extractRenderState(graphics, -1, -1, partialTick);
+        drawWidgets(graphics, -1, -1, partialTick);
         dropdown.extract(graphics, font, mouseX, mouseY);
     }
 

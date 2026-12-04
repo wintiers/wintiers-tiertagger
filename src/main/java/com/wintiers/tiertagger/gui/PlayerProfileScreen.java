@@ -12,7 +12,8 @@ import com.wintiers.tiertagger.tier.GameModes;
 import com.wintiers.tiertagger.tier.Tier;
 import com.wintiers.tiertagger.tier.TierFormatter;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import com.wintiers.tiertagger.compat.Gfx;
+import com.wintiers.tiertagger.compat.GfxScreen;
 import net.minecraft.client.gui.components.PlayerSkinWidget;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.ConfirmLinkScreen;
@@ -30,7 +31,7 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Supplier;
 
-public final class PlayerProfileScreen extends Screen {
+public final class PlayerProfileScreen extends GfxScreen {
     private static final Map<String, Integer> TITLE_COLORS = Map.of(
             "Combat Grandmaster", 0xB575D3,
             "Combat Master", 0xFCD059,
@@ -125,7 +126,7 @@ public final class PlayerProfileScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected void draw(Gfx graphics, int mouseX, int mouseY, float partialTick) {
         boolean themed = Theme.winTiers();
         if (themed) {
             Theme.rounded(graphics, left - PANEL_PADDING, top - PANEL_PADDING, contentWidth + PANEL_PADDING * 2,
@@ -158,10 +159,10 @@ public final class PlayerProfileScreen extends Screen {
             tierRow(graphics, rows.get(i), rowX, rowY, columnWidth, themed);
         }
 
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        drawWidgets(graphics, mouseX, mouseY, partialTick);
     }
 
-    private void stats(GuiGraphicsExtractor graphics, int y, boolean themed) {
+    private void stats(Gfx graphics, int y, boolean themed) {
         long ranked = rows.stream().filter(row -> row.tier() != null).count();
         Tier best = rows.isEmpty() ? null : rows.getFirst().tier();
         String[][] stats = {
@@ -183,7 +184,7 @@ public final class PlayerProfileScreen extends Screen {
         }
     }
 
-    private void tierRow(GuiGraphicsExtractor graphics, Row row, int x, int y, int width, boolean themed) {
+    private void tierRow(Gfx graphics, Row row, int x, int y, int width, boolean themed) {
         Tier tier = row.tier();
         Theme.rounded(graphics, x, y, width, TIER_ROW_HEIGHT, themed ? Theme.ROW : 0x44000000);
         int textY = y + (TIER_ROW_HEIGHT - 8) / 2;

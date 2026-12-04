@@ -3,8 +3,8 @@ package com.wintiers.tiertagger.gui.widget;
 import com.wintiers.tiertagger.gui.theme.Theme;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.AbstractButton;
+import com.wintiers.tiertagger.compat.Gfx;
+import com.wintiers.tiertagger.compat.GfxButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
-public final class SettingRow<T> extends AbstractButton {
+public final class SettingRow<T> extends GfxButton {
     private static final int SWITCH_WIDTH = 18;
     private static final int SWITCH_HEIGHT = 10;
 
@@ -75,7 +75,7 @@ public final class SettingRow<T> extends AbstractButton {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected void drawContents(Gfx graphics, int mouseX, int mouseY, float partialTick) {
         Font font = Minecraft.getInstance().font;
         int x = getX();
         int y = getY();

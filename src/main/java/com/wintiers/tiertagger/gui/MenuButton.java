@@ -1,9 +1,9 @@
 package com.wintiers.tiertagger.gui;
 
 import com.wintiers.tiertagger.WinTiersTagger;
+import com.wintiers.tiertagger.compat.Platform;
 import com.wintiers.tiertagger.compat.ScreenAccess;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
-import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.SpriteIconButton;
@@ -35,7 +35,7 @@ public final class MenuButton {
     }
 
     private static void add(Minecraft client, Screen screen, int width) {
-        List<AbstractWidget> widgets = Screens.getWidgets(screen);
+        List<AbstractWidget> widgets = Platform.widgets(screen);
         widgets.removeIf(MenuButton::isOwn);
 
         SpriteIconButton button = SpriteIconButton.builder(Component.translatable(TITLE_KEY),
