@@ -23,34 +23,55 @@ public final class SettingRow<T> extends AbstractButton {
     private final List<T> values;
     private final Function<T, Component> names;
     private final Consumer<T> onChange;
-    private final boolean toggle;
+    private final Consumer<SettingRow<T>> opener;
     private T value;
 
-    private SettingRow(int width, Component label, List<T> values, T value, Function<T, Component> names, Consumer<T> onChange, boolean toggle) {
+    private SettingRow(int width, Component label, List<T> values, T value, Function<T, Component> names, Consumer<T> onChange,
+                       Consumer<SettingRow<T>> opener) {
         super(0, 0, width, 18, label);
         this.values = values;
-        this.value = value;
+        this.value = values.contains(value) ? value : values.getFirst();
         this.names = names;
         this.onChange = onChange;
-        this.toggle = toggle;
+        this.opener = opener;
     }
 
     public static SettingRow<Boolean> toggle(int width, Component label, Component tooltip, boolean value, Consumer<Boolean> onChange) {
         SettingRow<Boolean> row = new SettingRow<>(width, label, List.of(false, true), value,
-                on -> on ? CommonComponents.OPTION_ON : CommonComponents.OPTION_OFF, onChange, true);
+                on -> on ? CommonComponents.OPTION_ON : CommonComponents.OPTION_OFF, onChange, null);
         row.setTooltip(Tooltip.create(tooltip));
         return row;
     }
 
-    public static <T> SettingRow<T> cycle(int width, Component label, List<T> values, T value, Function<T, Component> names, Consumer<T> onChange) {
-        return new SettingRow<>(width, label, values, values.contains(value) ? value : values.getFirst(), names, onChange, false);
+    public static <T> SettingRow<T> dropdown(int width, Component label, List<T> values, T value, Function<T, Component> names,
+                                             Consumer<T> onChange, Consumer<SettingRow<T>> opener) {
+        return new SettingRow<>(width, label, values, value, names, onChange, opener);
+    }
+
+    public List<T> values() {
+        return values;
+    }
+
+    public T value() {
+        return value;
+    }
+
+    public Component name(T option) {
+        return names.apply(option);
+    }
+
+    public void select(T option) {
+        value = option;
+        onChange.accept(option);
     }
 
     @Override
     public void onPress(InputWithModifiers input) {
-        int step = input.hasShiftDown() ? values.size() - 1 : 1;
-        value = values.get((values.indexOf(value) + step) % values.size());
-        onChange.accept(value);
+        if (opener != null) {
+            opener.accept(this);
+        } else {
+            select(values.get((values.indexOf(value) + 1) % values.size()));
+        }
     }
 
     @Override
@@ -63,7 +84,7 @@ public final class SettingRow<T> extends AbstractButton {
         int textY = y + (getHeight() - font.lineHeight) / 2 + 1;
         graphics.text(font, getMessage(), x + 8, textY, Theme.TEXT, false);
 
-        if (toggle) {
+        if (opener == null) {
             boolean on = Boolean.TRUE.equals(value);
             int sx = right - 8 - SWITCH_WIDTH;
             int sy = y + (getHeight() - SWITCH_HEIGHT) / 2;
@@ -71,12 +92,13 @@ public final class SettingRow<T> extends AbstractButton {
             int knob = SWITCH_HEIGHT - 4;
             int kx = on ? sx + SWITCH_WIDTH - 2 - knob : sx + 2;
             graphics.fill(kx, sy + 2, kx + knob, sy + 2 + knob, on ? Theme.GOLD_TEXT : Theme.MUTED);
-        } else {
-            Component name = names.apply(value);
-            int arrowX = right - 8 - font.width("›");
-            graphics.text(font, Component.literal("›"), arrowX, textY, Theme.MUTED_2, false);
-            graphics.text(font, name, arrowX - 4 - font.width(name), textY, Theme.GOLD, false);
+            return;
         }
+        int boxWidth = Math.max(70, font.width(names.apply(value)) + 22);
+        int bx = right - 4 - boxWidth;
+        Theme.rounded(graphics, bx, y + 3, boxWidth, getHeight() - 6, Theme.BACKGROUND);
+        graphics.text(font, names.apply(value), bx + 6, textY, Theme.GOLD, false);
+        Theme.chevron(graphics, bx + boxWidth - 11, y + getHeight() / 2 - 1, Theme.MUTED);
     }
 
     @Override

@@ -5,6 +5,7 @@ import com.wintiers.tiertagger.compat.ScreenAccess;
 import com.wintiers.tiertagger.config.TaggerConfig;
 import com.wintiers.tiertagger.gui.theme.GuiStyle;
 import com.wintiers.tiertagger.gui.theme.Theme;
+import com.wintiers.tiertagger.gui.widget.Dropdown;
 import com.wintiers.tiertagger.gui.widget.SettingRow;
 import com.wintiers.tiertagger.gui.widget.ThemedButton;
 import com.wintiers.tiertagger.tier.GameModes;
@@ -17,6 +18,7 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.layouts.GridLayout;
 import net.minecraft.client.gui.layouts.HeaderAndFooterLayout;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 
@@ -28,11 +30,12 @@ public final class TaggerScreen extends Screen {
     private static final int PANEL_WIDTH = 300;
     private static final int PADDING = 10;
     private static final int ROW_HEIGHT = 18;
-    private static final int HEADER_HEIGHT = 26;
+    private static final int HEADER_HEIGHT = 18;
 
     private final Screen parent;
     private HeaderAndFooterLayout layout;
     private boolean rebuildPending;
+    private Dropdown<?> dropdown;
     private int panelX;
     private int panelY;
     private int panelHeight;
@@ -45,6 +48,7 @@ public final class TaggerScreen extends Screen {
     @Override
     protected void init() {
         layout = null;
+        dropdown = null;
         if (Theme.winTiers()) {
             initWinTiers();
         } else {
@@ -87,13 +91,13 @@ public final class TaggerScreen extends Screen {
     private void initWinTiers() {
         TaggerConfig config = WinTiersTagger.config();
         int rowWidth = PANEL_WIDTH - PADDING * 2;
-        SettingRow<GuiStyle> style = SettingRow.cycle(rowWidth, option("gui_style"), List.of(GuiStyle.values()),
-                config.guiStyle(), GuiStyle::displayName, this::changeStyle);
+        SettingRow<GuiStyle> style = SettingRow.dropdown(rowWidth, option("gui_style"), List.of(GuiStyle.values()),
+                config.guiStyle(), GuiStyle::displayName, this::changeStyle, this::openDropdown);
         style.setTooltip(Tooltip.create(tooltip("gui_style")));
         List<AbstractWidget> rows = List.of(
                 SettingRow.toggle(rowWidth, option("enabled"), tooltip("enabled"), config.enabled(), config::setEnabled),
-                SettingRow.cycle(rowWidth, option("gamemode"), GameModes.selectable(), config.gameMode(),
-                        TierFormatter::gameModeName, config::setGameMode),
+                SettingRow.dropdown(rowWidth, option("gamemode"), GameModes.selectable(), config.gameMode(),
+                        TierFormatter::gameModeName, config::setGameMode, this::openDropdown),
                 SettingRow.toggle(rowWidth, option("fallback"), tooltip("fallback"), config.fallbackToBest(), config::setFallbackToBest),
                 SettingRow.toggle(rowWidth, option("icons"), tooltip("icons"), config.showIcons(), config::setShowIcons),
                 SettingRow.toggle(rowWidth, option("tablist"), tooltip("tablist"), config.showInTabList(), config::setShowInTabList),
@@ -137,7 +141,26 @@ public final class TaggerScreen extends Screen {
             Theme.rounded(graphics, panelX, panelY, PANEL_WIDTH, panelHeight, Theme.PANEL);
             Theme.header(graphics, font, panelX + PADDING, panelY + PADDING, Component.translatable("wintiers-tiertagger.settings"));
         }
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        if (dropdown == null) {
+            super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+            return;
+        }
+        super.extractRenderState(graphics, -1, -1, partialTick);
+        dropdown.extract(graphics, font, mouseX, mouseY);
+    }
+
+    private <T> void openDropdown(SettingRow<T> row) {
+        dropdown = new Dropdown<>(row, font, height);
+    }
+
+    @Override
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        if (dropdown != null) {
+            dropdown.click(event.x(), event.y());
+            dropdown = null;
+            return true;
+        }
+        return super.mouseClicked(event, doubleClick);
     }
 
     @Override
@@ -173,6 +196,10 @@ public final class TaggerScreen extends Screen {
 
     @Override
     public void onClose() {
+        if (dropdown != null) {
+            dropdown = null;
+            return;
+        }
         WinTiersTagger.config().save();
         ScreenAccess.open(minecraft, parent);
     }

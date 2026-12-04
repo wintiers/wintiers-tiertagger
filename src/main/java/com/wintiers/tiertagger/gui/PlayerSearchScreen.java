@@ -19,6 +19,7 @@ import net.minecraft.network.chat.Component;
 public final class PlayerSearchScreen extends Screen {
     private static final int PANEL_WIDTH = 240;
     private static final int PADDING = 10;
+    private static final int HEADER_HEIGHT = 18;
 
     private final Screen parent;
     private HeaderAndFooterLayout layout;
@@ -74,11 +75,11 @@ public final class PlayerSearchScreen extends Screen {
 
     private void initWinTiers() {
         int inner = PANEL_WIDTH - PADDING * 2;
-        panelHeight = PADDING + 26 + 12 + 20 + 6 + 20 + 4 + 12 + 4 + 20 + PADDING;
+        panelHeight = PADDING + HEADER_HEIGHT + 12 + 20 + 6 + 20 + 4 + 12 + 4 + 20 + PADDING;
         panelX = (width - PANEL_WIDTH) / 2;
         panelY = Math.max(2, (height - panelHeight) / 2);
         int x = panelX + PADDING;
-        int y = panelY + PADDING + 26 + 12;
+        int y = panelY + PADDING + HEADER_HEIGHT + 12;
 
         nameBox = new EditBox(font, x + 6, y + 6, inner - 12, 10, Component.translatable("wintiers-tiertagger.search.label"));
         nameBox.setBordered(false);
@@ -107,7 +108,7 @@ public final class PlayerSearchScreen extends Screen {
             int inner = PANEL_WIDTH - PADDING * 2;
             Theme.rounded(graphics, panelX, panelY, PANEL_WIDTH, panelHeight, Theme.PANEL);
             Theme.header(graphics, font, x, panelY + PADDING, title);
-            int y = panelY + PADDING + 26;
+            int y = panelY + PADDING + HEADER_HEIGHT;
             graphics.text(font, Component.translatable("wintiers-tiertagger.search.label"), x, y, Theme.MUTED, false);
             y += 12;
             Theme.rounded(graphics, x, y, inner, 20, nameBox.isFocused() ? Theme.GOLD : Theme.BORDER);

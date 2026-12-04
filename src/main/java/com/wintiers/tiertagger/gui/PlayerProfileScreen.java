@@ -44,7 +44,8 @@ public final class PlayerProfileScreen extends Screen {
             Tier.LT3, 6, Tier.HT4, 4, Tier.LT4, 3, Tier.HT5, 2, Tier.LT5, 1);
 
     private static final int MAX_WIDTH = 420;
-    private static final int MODEL_WIDTH = 84;
+    private static final int MODEL_WIDTH = 112;
+    private static final float MODEL_FILL = 0.97f * 2f / 2.125f * 1.021f;
     private static final int COLUMN_GAP = 14;
     private static final int BODY_HEIGHT = 184;
     private static final int TIER_ROW_HEIGHT = 16;
@@ -104,19 +105,18 @@ public final class PlayerProfileScreen extends Screen {
         rightX = left + MODEL_WIDTH + COLUMN_GAP;
         rightWidth = contentWidth - MODEL_WIDTH - COLUMN_GAP;
 
-        int modelHeight = Math.min(BODY_HEIGHT, 150);
+        int modelHeight = Math.round(BODY_HEIGHT / MODEL_FILL);
         PlayerSkinWidget model = new PlayerSkinWidget(MODEL_WIDTH, modelHeight, minecraft.getEntityModels(), () -> skin.get());
-        model.setPosition(left, top + (BODY_HEIGHT - modelHeight) / 2);
+        model.setPosition(left, top - (modelHeight - BODY_HEIGHT) / 2);
         model.setTooltip(Tooltip.create(Component.translatable("wintiers-tiertagger.profile.drag")));
         addRenderableWidget(model);
 
         int footerY = top + BODY_HEIGHT + 10;
-        int footerWidth = 150 + 6 + 90;
-        int footerX = left + (contentWidth - footerWidth) / 2;
-        addRenderableWidget(new ThemedButton(footerX, footerY, 150, 20, Component.translatable("wintiers-tiertagger.profile.website"),
+        int backWidth = 90;
+        addRenderableWidget(new ThemedButton(rightX, footerY, rightWidth - backWidth - 6, 20, Component.translatable("wintiers-tiertagger.profile.website"),
                 ThemedButton.Variant.GOLD,
                 button -> ConfirmLinkScreen.confirmLinkNow(this, URI.create(WinTiersApi.WEBSITE + "/" + profile.name()))));
-        addRenderableWidget(new ThemedButton(footerX + 156, footerY, 90, 20, CommonComponents.GUI_BACK,
+        addRenderableWidget(new ThemedButton(rightX + rightWidth - backWidth, footerY, backWidth, 20, CommonComponents.GUI_BACK,
                 ThemedButton.Variant.DARK, button -> onClose()));
     }
 
