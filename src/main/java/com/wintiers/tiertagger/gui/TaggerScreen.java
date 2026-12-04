@@ -127,15 +127,6 @@ public final class TaggerScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        if (Theme.winTiers()) {
-            Theme.background(graphics, width, height);
-        } else {
-            super.extractBackground(graphics, mouseX, mouseY, partialTick);
-        }
-    }
-
-    @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         if (layout == null) {
             Theme.rounded(graphics, panelX, panelY, PANEL_WIDTH, panelHeight, Theme.PANEL);

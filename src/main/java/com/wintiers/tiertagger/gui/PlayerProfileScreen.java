@@ -50,6 +50,7 @@ public final class PlayerProfileScreen extends Screen {
     private static final int BODY_HEIGHT = 184;
     private static final int TIER_ROW_HEIGHT = 16;
     private static final int STAT_GAP = 26;
+    private static final int PANEL_PADDING = 8;
 
     private final Screen parent;
     private final PlayerProfile profile;
@@ -58,6 +59,7 @@ public final class PlayerProfileScreen extends Screen {
     private volatile Supplier<PlayerSkin> skin;
 
     private int left;
+    private int contentWidth;
     private int top;
     private int rightX;
     private int rightWidth;
@@ -99,7 +101,7 @@ public final class PlayerProfileScreen extends Screen {
     protected void init() {
         WinTiersTagger.cache().put(profile.uuid(), new PlayerTiers(profile.name(), profile.region(), profile.tiers()));
 
-        int contentWidth = Math.min(width - 20, MAX_WIDTH);
+        contentWidth = Math.min(width - 20, MAX_WIDTH);
         left = (width - contentWidth) / 2;
         top = Math.max(6, (height - BODY_HEIGHT - 30) / 2);
         rightX = left + MODEL_WIDTH + COLUMN_GAP;
@@ -121,17 +123,12 @@ public final class PlayerProfileScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        if (Theme.winTiers()) {
-            Theme.background(graphics, width, height);
-        } else {
-            super.extractBackground(graphics, mouseX, mouseY, partialTick);
-        }
-    }
-
-    @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         boolean themed = Theme.winTiers();
+        if (themed) {
+            Theme.rounded(graphics, left - PANEL_PADDING, top - PANEL_PADDING, contentWidth + PANEL_PADDING * 2,
+                    BODY_HEIGHT + 30 + PANEL_PADDING * 2, Theme.PANEL);
+        }
         int y = top;
 
         graphics.text(font, Component.literal(profile.title()), rightX, y, 0xFF000000 | accent, !themed);

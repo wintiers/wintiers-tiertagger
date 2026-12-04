@@ -34,10 +34,6 @@ public final class Theme {
             "MGGGGGGGM",
             ".DDDDDDD.",
     };
-    private static final String[] OAK = {".###.", "#####", "#####", "#####", "..|..", "..|..", "..|.."};
-    private static final String[] SPRUCE = {"..#..", ".###.", "..#..", ".###.", "#####", ".###.", "#####", "..|..", "..|.."};
-    private static final int[] TREE_COLUMNS = {3, 11, 19, 58, 66, 74, 83};
-    private static final int BLOCK = 8;
 
     private Theme() {
     }
@@ -64,64 +60,6 @@ public final class Theme {
     public static void depth(GuiGraphicsExtractor graphics, int x, int y, int width, int height, int face, int edge) {
         rounded(graphics, x, y, width, height, edge);
         rounded(graphics, x, y, width, height - 2, face);
-    }
-
-    public static void background(GuiGraphicsExtractor graphics, int width, int height) {
-        graphics.fill(0, 0, width, height, BACKGROUND);
-        scenery(graphics, width, height);
-    }
-
-    private static void scenery(GuiGraphicsExtractor graphics, int width, int height) {
-        int columns = width / BLOCK + 1;
-        int[] ground = new int[Math.max(columns, 96)];
-        for (int x = 0; x < ground.length; x++) {
-            int h = 3 + (int) Math.round(1.2 * Math.sin(x * 0.35) + 0.8 * Math.sin(x * 0.11 + 1.3));
-            ground[x] = Math.max(2, Math.min(5, h));
-        }
-        for (int x = 0; x < columns; x++) {
-            for (int y = 0; y < ground[x]; y++) {
-                block(graphics, x, y, height, y == ground[x] - 1 ? 1f : 0.7f);
-            }
-        }
-        for (int t = 0; t < TREE_COLUMNS.length; t++) {
-            String[] tree = t % 2 == 0 ? OAK : SPRUCE;
-            int column = TREE_COLUMNS[t];
-            if (column >= columns) {
-                continue;
-            }
-            int base = ground[column + tree[0].length() / 2];
-            for (int row = 0; row < tree.length; row++) {
-                int y = base + tree.length - 1 - row;
-                for (int dx = 0; dx < tree[row].length(); dx++) {
-                    char c = tree[row].charAt(dx);
-                    if (c != '.') {
-                        block(graphics, column + dx, y, height, c == '#' ? 0.85f : 0.95f);
-                    }
-                }
-            }
-        }
-        floating(graphics, width * 0.06f, height * 0.24f, 15, 12);
-        floating(graphics, width * 0.93f - 11, height * 0.36f, 11, -12);
-        floating(graphics, width * 0.84f - 7, height * 0.16f, 7, 24);
-        floating(graphics, width * 0.13f, height * 0.48f, 6, -6);
-    }
-
-    private static void block(GuiGraphicsExtractor graphics, int column, int row, int height, float opacity) {
-        int x = column * BLOCK;
-        int y = height - (row + 1) * BLOCK;
-        graphics.fill(x + 1, y + 1, x + BLOCK - 1, y + BLOCK - 1, scenery(opacity));
-    }
-
-    private static void floating(GuiGraphicsExtractor graphics, float x, float y, int size, float degrees) {
-        graphics.pose().pushMatrix();
-        graphics.pose().translate(x + size / 2f, y + size / 2f);
-        graphics.pose().rotate((float) Math.toRadians(degrees));
-        graphics.fill(-size / 2, -size / 2, size - size / 2, size - size / 2, scenery(1f));
-        graphics.pose().popMatrix();
-    }
-
-    private static int scenery(float opacity) {
-        return withAlpha(0xFFFFFF, Math.round(9 * opacity));
     }
 
     public static void fadingLine(GuiGraphicsExtractor graphics, int x, int y, int width) {
