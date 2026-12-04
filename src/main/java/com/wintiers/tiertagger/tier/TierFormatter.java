@@ -74,7 +74,7 @@ public final class TierFormatter {
     public static MutableComponent prefix(Placement placement, boolean withIcon) {
         MutableComponent prefix = Component.empty();
         if (withIcon) {
-            prefix.append(icon(placement.gameMode())).append(" ");
+            prefix.append(icon(placement.gameMode()));
         }
         return prefix.append(tier(placement.tier()))
                 .append(Component.literal(" | ").withStyle(ChatFormatting.GRAY));
