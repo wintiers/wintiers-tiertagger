@@ -18,6 +18,7 @@ import java.util.Optional;
 
 public final class MenuButton {
     private static final Identifier SPRITE = WinTiersTagger.id("menu_button");
+    private static final String TITLE_KEY = "wintiers-tiertagger.title";
     private static final String ANCHOR_KEY = "options.credits_and_attribution";
     private static final int SIZE = 20;
     private static final int GAP = 4;
@@ -34,24 +35,47 @@ public final class MenuButton {
     }
 
     private static void add(Minecraft client, Screen screen, int width) {
-        List<AbstractWidget> buttons = Screens.getWidgets(screen);
-        SpriteIconButton button = SpriteIconButton.builder(Component.translatable("wintiers-tiertagger.title"),
+        List<AbstractWidget> widgets = Screens.getWidgets(screen);
+        widgets.removeIf(MenuButton::isOwn);
+
+        SpriteIconButton button = SpriteIconButton.builder(Component.translatable(TITLE_KEY),
                         pressed -> ScreenAccess.open(client, new TaggerScreen(screen)), true)
                 .sprite(SPRITE, 16, 16)
                 .size(SIZE, SIZE)
                 .withTootip()
                 .build();
 
-        Optional<AbstractWidget> anchor = buttons.stream().filter(MenuButton::isAnchor).findFirst();
+        Optional<AbstractWidget> anchor = widgets.stream().filter(widget -> hasKey(widget, ANCHOR_KEY)).findFirst();
         if (anchor.isPresent()) {
-            button.setPosition(anchor.get().getRight() + GAP, anchor.get().getY());
+            AbstractWidget target = anchor.get();
+            int x = target.getRight() + GAP;
+            while (x + SIZE <= width && isTaken(widgets, x, target.getY())) {
+                x += SIZE + GAP;
+            }
+            if (x + SIZE > width) {
+                x = target.getX() - GAP - SIZE;
+                while (x >= 0 && isTaken(widgets, x, target.getY())) {
+                    x -= SIZE + GAP;
+                }
+            }
+            button.setPosition(x, target.getY());
         } else {
             button.setPosition(width - SIZE - GAP, GAP);
         }
-        buttons.add(button);
+        widgets.add(button);
     }
 
-    private static boolean isAnchor(AbstractWidget widget) {
-        return widget.getMessage().getContents() instanceof TranslatableContents contents && ANCHOR_KEY.equals(contents.getKey());
+    private static boolean isTaken(List<AbstractWidget> widgets, int x, int y) {
+        return widgets.stream().anyMatch(widget -> widget.visible
+                && widget.getX() < x + SIZE && widget.getRight() > x
+                && widget.getY() < y + SIZE && widget.getBottom() > y);
+    }
+
+    private static boolean isOwn(AbstractWidget widget) {
+        return widget instanceof SpriteIconButton && hasKey(widget, TITLE_KEY);
+    }
+
+    private static boolean hasKey(AbstractWidget widget, String key) {
+        return widget.getMessage().getContents() instanceof TranslatableContents contents && key.equals(contents.getKey());
     }
 }
