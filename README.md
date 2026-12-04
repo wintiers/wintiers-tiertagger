@@ -14,12 +14,12 @@ Display your tiers from https://wintiers.com/ inside Minecraft with this mod.
 
 ## Requirements
 
-| Minecraft | Fabric Loader | Fabric API | Java |
-|-----------|---------------|------------|------|
-| 1.21.11   | 0.20.1+       | required   | 21+  |
-| 26.1.2    | 0.20.1+       | required   | 25+  |
-| 26.2      | 0.20.1+       | required   | 25+  |
-| 26.3      | 0.20.1+       | required   | 25+  |
+| Minecraft     | Fabric Loader | Fabric API | Java |
+|---------------|---------------|------------|------|
+| 1.21.11       | 0.20.1+       | required   | 21+  |
+| 26.1 – 26.1.2 | 0.20.1+       | required   | 25+  |
+| 26.2          | 0.20.1+       | required   | 25+  |
+| 26.3          | 0.20.1+       | required   | 25+  |
 
 ## Installation
 
@@ -52,7 +52,7 @@ To look up tiers, the mod sends `wintiers.com` the Minecraft UUIDs of the player
 ```sh
 ./gradlew build                      # Minecraft 26.3 (default)
 ./gradlew build -Pminecraft=26.2
-./gradlew build -Pminecraft=26.1.2
+./gradlew build -Pminecraft=26.1     # works on 26.1, 26.1.1 and 26.1.2
 ./gradlew build -Pminecraft=1.21.11
 ```
 
