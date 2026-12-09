@@ -97,7 +97,7 @@ public final class SettingRow<T> extends GfxButton {
         int boxWidth = Math.max(70, font.width(names.apply(value)) + 22);
         int bx = right - 4 - boxWidth;
         Theme.rounded(graphics, bx, y + 3, boxWidth, getHeight() - 6, Theme.BACKGROUND);
-        graphics.text(font, names.apply(value), bx + 6, textY, Theme.GOLD, false);
+        graphics.text(font, names.apply(value), bx + 6, textY, Theme.TEXT, false);
         Theme.chevron(graphics, bx + boxWidth - 11, y + getHeight() / 2 - 1, Theme.MUTED);
     }
 

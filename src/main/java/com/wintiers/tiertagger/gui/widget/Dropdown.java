@@ -70,7 +70,7 @@ public final class Dropdown<T> {
             if (i == hovered) {
                 Theme.rounded(graphics, x + 2, itemY, width - 4, ITEM_HEIGHT, Theme.ROW_HOVER);
             }
-            int color = selected ? Theme.GOLD : i == hovered ? Theme.TEXT : Theme.SOFT;
+            int color = selected || i == hovered ? Theme.TEXT : Theme.SOFT;
             Component name = row.name(option);
             graphics.text(font, name, x + 8, itemY + 2, color, false);
             if (selected) {

@@ -111,7 +111,7 @@ public final class PlayerProfileScreen extends GfxScreen {
 
         int modelHeight = Math.round(BODY_HEIGHT / MODEL_FILL);
         PlayerSkinWidget model = new PlayerSkinWidget(MODEL_WIDTH, modelHeight, minecraft.getEntityModels(), () -> skin.get());
-        int modelCenter = Theme.winTiers() ? (BODY_HEIGHT + FOOTER_HEIGHT) / 2 : BODY_HEIGHT / 2;
+        int modelCenter = (BODY_HEIGHT + FOOTER_HEIGHT) / 2;
         model.setPosition(left, top + modelCenter - modelHeight / 2);
         model.setTooltip(Tooltip.create(Component.translatable("wintiers-tiertagger.profile.drag")));
         addRenderableWidget(model);
