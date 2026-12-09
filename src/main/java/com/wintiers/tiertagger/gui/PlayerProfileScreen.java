@@ -101,7 +101,7 @@ public final class PlayerProfileScreen extends GfxScreen {
 
     @Override
     protected void init() {
-        WinTiersTagger.cache().put(profile.uuid(), new PlayerTiers(profile.name(), profile.region(), profile.tiers()));
+        WinTiersTagger.cache().put(profile.uuid(), new PlayerTiers(profile.name(), profile.region(), profile.tiers(), profile.peakTiers()));
 
         contentWidth = Math.min(width - 20, MAX_WIDTH);
         left = (width - contentWidth) / 2;

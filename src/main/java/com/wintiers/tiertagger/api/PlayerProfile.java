@@ -13,6 +13,7 @@ public record PlayerProfile(
         String title,
         Integer position,
         int rankedPlayers,
-        Map<String, Tier> tiers
+        Map<String, Tier> tiers,
+        Map<String, Tier> peakTiers
 ) {
 }

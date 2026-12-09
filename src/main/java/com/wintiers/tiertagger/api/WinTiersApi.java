@@ -93,7 +93,8 @@ public final class WinTiersApi {
                 result.put(UUID.fromString(entry.getKey()), new PlayerTiers(
                         player.get("name").getAsString(),
                         optionalString(player, "region"),
-                        parseTiers(player.getAsJsonObject("tiers"))));
+                        parseTiers(player.getAsJsonObject("tiers")),
+                        parseTiers(optionalObject(player, "peakTiers"))));
             }
             return result;
         });
@@ -114,7 +115,8 @@ public final class WinTiersApi {
                     body.get("title").getAsString(),
                     position == null || position.isJsonNull() ? null : position.getAsInt(),
                     body.get("rankedPlayers").getAsInt(),
-                    parseTiers(body.getAsJsonObject("tiers"))));
+                    parseTiers(body.getAsJsonObject("tiers")),
+                    parseTiers(optionalObject(body, "peakTiers"))));
         });
     }
 
@@ -148,6 +150,11 @@ public final class WinTiersApi {
             }
         }
         return result;
+    }
+
+    private static JsonObject optionalObject(JsonObject object, String key) {
+        JsonElement value = object.get(key);
+        return value != null && value.isJsonObject() ? value.getAsJsonObject() : null;
     }
 
     private static String optionalString(JsonObject object, String key) {

@@ -71,13 +71,14 @@ public final class TaggerScreen extends GfxScreen {
                 .withValues(GameModes.selectable())
                 .create(0, 0, BUTTON_WIDTH, 20, option("gamemode"), (button, value) -> config.setGameMode(value)));
         rows.addChild(toggle("fallback", config.fallbackToBest(), config::setFallbackToBest));
+        rows.addChild(toggle("retired", config.showRetired(), config::setShowRetired));
         rows.addChild(toggle("icons", config.showIcons(), config::setShowIcons));
         rows.addChild(toggle("tablist", config.showInTabList(), config::setShowInTabList));
         rows.addChild(toggle("menu_button", config.showMenuButton(), config::setShowMenuButton));
         rows.addChild(CycleButton.builder(GuiStyle::displayName, config.guiStyle())
                 .withValues(GuiStyle.values())
                 .withTooltip(value -> Tooltip.create(tooltip("gui_style")))
-                .create(0, 0, BUTTON_WIDTH * 2 + 8, 20, option("gui_style"), (button, value) -> changeStyle(value)), 2);
+                .create(0, 0, BUTTON_WIDTH, 20, option("gui_style"), (button, value) -> changeStyle(value)));
         rows.addChild(Button.builder(Component.translatable("wintiers-tiertagger.search"), button -> openSearch())
                 .width(BUTTON_WIDTH).build());
         rows.addChild(Button.builder(Component.translatable("wintiers-tiertagger.clear_cache"),
@@ -100,6 +101,7 @@ public final class TaggerScreen extends GfxScreen {
                 SettingRow.dropdown(rowWidth, option("gamemode"), GameModes.selectable(), config.gameMode(),
                         TierFormatter::gameModeName, config::setGameMode, this::openDropdown),
                 SettingRow.toggle(rowWidth, option("fallback"), tooltip("fallback"), config.fallbackToBest(), config::setFallbackToBest),
+                SettingRow.toggle(rowWidth, option("retired"), tooltip("retired"), config.showRetired(), config::setShowRetired),
                 SettingRow.toggle(rowWidth, option("icons"), tooltip("icons"), config.showIcons(), config::setShowIcons),
                 SettingRow.toggle(rowWidth, option("tablist"), tooltip("tablist"), config.showInTabList(), config::setShowInTabList),
                 SettingRow.toggle(rowWidth, option("menu_button"), tooltip("menu_button"), config.showMenuButton(), config::setShowMenuButton),

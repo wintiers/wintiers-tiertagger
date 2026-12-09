@@ -4,7 +4,8 @@
   "compatibilityLevel": "JAVA_${java_version}",
   "client": [
     "PlayerMixin",
-    "PlayerTabOverlayMixin"
+    "PlayerTabOverlayMixin",
+    "TextDisplayRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

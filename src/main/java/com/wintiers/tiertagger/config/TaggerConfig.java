@@ -22,6 +22,7 @@ public final class TaggerConfig {
     private boolean enabled = true;
     private String gameMode = BEST_TIER;
     private boolean fallbackToBest = true;
+    private boolean showRetired = false;
     private boolean showIcons = true;
     private boolean showInTabList = true;
     private boolean showMenuButton = true;
@@ -83,6 +84,14 @@ public final class TaggerConfig {
 
     public void setFallbackToBest(boolean fallbackToBest) {
         this.fallbackToBest = fallbackToBest;
+    }
+
+    public boolean showRetired() {
+        return showRetired;
+    }
+
+    public void setShowRetired(boolean showRetired) {
+        this.showRetired = showRetired;
     }
 
     public boolean showIcons() {

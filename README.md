@@ -5,7 +5,9 @@ Display your tiers from https://wintiers.com/ inside Minecraft with this mod.
 ## Features
 
 - Shows each player's WinTiers tier in front of their name, on nametags and in the tab list
+- Also works on servers that draw their own nametags above players
 - Pick a gamemode or show everyone's best tier, with an optional fallback to the best tier
+- Show Retired: show players' peak tiers instead of their current ones
 - Gamemode icons drawn from the game's own textures, so they follow your resource pack
 - Search any player and see their skin, points, title, leaderboard position and every tier
 - Menus in the WinTiers style, or plain Minecraft menus if you prefer
@@ -36,6 +38,7 @@ Open the settings from **Options → WinTiers button** (the crown next to *Credi
 | Enabled              | On        | Show tiers next to player names                                        |
 | Gamemode             | Best Tier | The gamemode whose tier is shown, or each player's best tier           |
 | Best Tier If Missing | On        | Show the best tier when a player has none in the chosen gamemode       |
+| Show Retired         | Off       | Show each player's peak tier; players without one keep their current tier |
 | Gamemode Icons       | On        | Show the gamemode icon in front of the tier                            |
 | Tab List             | On        | Also show tiers in the player list                                     |
 | Menu Button          | On        | Show the WinTiers button in the Options menu                           |

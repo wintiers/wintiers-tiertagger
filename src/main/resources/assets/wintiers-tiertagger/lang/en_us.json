@@ -5,6 +5,8 @@
   "wintiers-tiertagger.option.gamemode": "Gamemode",
   "wintiers-tiertagger.option.fallback": "Best Tier If Missing",
   "wintiers-tiertagger.option.fallback.tooltip": "When a player has no tier in the chosen gamemode, show their best tier instead.",
+  "wintiers-tiertagger.option.retired": "Show Retired",
+  "wintiers-tiertagger.option.retired.tooltip": "Show each player's peak tier instead of their current one. Players without a peak tier keep showing their current tier.",
   "wintiers-tiertagger.option.icons": "Gamemode Icons",
   "wintiers-tiertagger.option.icons.tooltip": "Show the gamemode's icon in front of the tier.",
   "wintiers-tiertagger.option.tablist": "Tab List",

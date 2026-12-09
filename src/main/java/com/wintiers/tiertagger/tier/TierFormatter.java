@@ -36,20 +36,25 @@ public final class TierFormatter {
     }
 
     public static Component decorate(UUID uuid, Component name) {
+        return prefixFor(uuid).<Component>map(prefix -> Component.empty().append(prefix).append(name)).orElse(name);
+    }
+
+    /** The "icon tier | " text to put in front of a player's name, if the mod is on and the player has a tier to show. */
+    public static Optional<Component> prefixFor(UUID uuid) {
         TaggerConfig config = WinTiersTagger.config();
         if (config == null || !config.enabled()) {
-            return name;
+            return Optional.empty();
         }
         return WinTiersTagger.cache().get(uuid)
                 .flatMap(tiers -> choose(tiers, config))
-                .<Component>map(placement -> prefix(placement, config.showIcons()).append(name))
-                .orElse(name);
+                .map(placement -> prefix(placement, config.showIcons()));
     }
 
     public static Optional<Placement> choose(PlayerTiers tiers, TaggerConfig config) {
+        Map<String, Tier> shown = tiers.shown(config.showRetired());
         String mode = config.gameMode();
         if (!TaggerConfig.BEST_TIER.equals(mode)) {
-            Tier tier = tiers.tiers().get(mode);
+            Tier tier = shown.get(mode);
             if (tier != null) {
                 return Optional.of(new Placement(mode, tier));
             }
@@ -57,7 +62,7 @@ public final class TierFormatter {
                 return Optional.empty();
             }
         }
-        return best(tiers.tiers());
+        return best(shown);
     }
 
     public static Optional<Placement> best(Map<String, Tier> tiers) {
