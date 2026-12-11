@@ -1,0 +1,93 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        minecraft: ["1.21.11", "26.1", "26.2", "26.3"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew build -Pminecraft=${{ matrix.minecraft }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wintiers-tiertagger-mc${{ matrix.minecraft }}
+          path: build/libs/*.jar
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          pattern: wintiers-tiertagger-mc*
+          merge-multiple: true
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: "dist/*.jar"
+      - id: ver
+        run: echo "num=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.jar
+          fail_on_unmatched_files: true
+          generate_release_notes: false
+          body: |
+            # How to download and install
+
+            This guide explains how to install WinTiers Tier Tagger.
+
+            It will be on Modrinth later, once Modrinth has approved it.
+
+            ### 1. Get Fabric
+
+            This mod runs on Fabric, so you need that first.
+
+            - Install the **Fabric loader** from [fabricmc.net/use](https://fabricmc.net/use/). Run it, choose your Minecraft version, and click install.
+            - Download **Fabric API** from [modrinth.com/mod/fabric-api](https://modrinth.com/mod/fabric-api) and grab the file for your Minecraft version. The mod will not start without it.
+
+            ### 2. Download the Tier Tagger
+
+            Scroll down to the **Assets** section at the bottom of this release and grab the file that matches the Minecraft version you play on:
+
+            - **Minecraft 1.21.11:** wintiers-tiertagger-${{ steps.ver.outputs.num }}+mc1.21.11.jar
+            - **Minecraft 26.1, 26.1.1 or 26.1.2:** wintiers-tiertagger-${{ steps.ver.outputs.num }}+mc26.1.jar
+            - **Minecraft 26.2:** wintiers-tiertagger-${{ steps.ver.outputs.num }}+mc26.2.jar
+            - **Minecraft 26.3:** wintiers-tiertagger-${{ steps.ver.outputs.num }}+mc26.3.jar
+
+            ### 3. Put it in your mods folder
+
+            Drop both files (Fabric API and the Tier Tagger) into your mods folder.
+
+            - On Windows, press **Win + R**, paste `%appdata%\.minecraft\mods` and hit Enter.
+            - No mods folder there yet? Just make one with that exact name.
+
+            That's everything. Open the mod's settings in game from the Options screen (the crown button) or from Mod Menu.
+
+            ---
+
+            **Check the file (optional)**
+
+            Every file here is built by GitHub automatically from the open source code. If you want to double-check a file yourself, you can run:
+
+            ```
+            gh attestation verify <jar> --repo ${{ github.repository }}
+            ```
